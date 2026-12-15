@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-treasury
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.iso3166usatreasurycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-treasury")
+  (:iri-base "https://itonami.cloud/ns/iso3166-usa-treasury-compliance#")
+
+  (class :iso3166-usa-treasury-compliance/RegulatoryAnchor
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-treasury-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-treasury-compliance/entityId)
+    (:required [:iso3166-usa-treasury-compliance/entityId :iso3166-usa-treasury-compliance/cfrTitle :iso3166-usa-treasury-compliance/sectionLabel :iso3166-usa-treasury-compliance/quoteText :iso3166-usa-treasury-compliance/snapshotDate :iso3166-usa-treasury-compliance/isVerified])
+    (:invariant "Every RegulatoryAnchor must have snapshotDate set and isVerified must be true before it can be linked to a ComplianceObligations record.")
+    (:meaning "Invariant enforcer"))
+
+  (class :iso3166-usa-treasury-compliance/ComplianceObligations
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-treasury-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-treasury-compliance/entityId)
+    (:required [:iso3166-usa-treasury-compliance/entityId :iso3166-usa-treasury-compliance/obligationCode :iso3166-usa-treasury-compliance/description :iso3166-usa-treasury-compliance/severityLevel :iso3166-usa-treasury-compliance/reviewFrequency :iso3166-usa-treasury-compliance/lastReviewedAt])
+    (:invariant "The cfrTitle property on RegulatoryAnchor and AbsenceRecord must be one of: 2, 12, 26, 31, 48 — no other CFR titles are in scope for this Tr")
+    (:meaning "Taxonomy constraint"))
+
+  (class :iso3166-usa-treasury-compliance/TreasuryAgencyProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-treasury-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-treasury-compliance/entityId)
+    (:required [:iso3166-usa-treasury-compliance/entityId :iso3166-usa-treasury-compliance/iso3166Code :iso3166-usa-treasury-compliance/parentCode :iso3166-usa-treasury-compliance/officialUrl :iso3166-usa-treasury-compliance/headRole :iso3166-usa-treasury-compliance/hqAddress :iso3166-usa-treasury-compliance/hqPhone])
+    (:invariant "A ComplianceWorkflow cannot be activated (isActive=true) unless it has at least one linked ComplianceObligations record and all its referenc")
+    (:meaning "Lifecycle guard"))
+
+  (class :iso3166-usa-treasury-compliance/CitationVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-treasury-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-treasury-compliance/entityId)
+    (:required [:iso3166-usa-treasury-compliance/entityId :iso3166-usa-treasury-compliance/runTimestamp :iso3166-usa-treasury-compliance/anchorsChecked :iso3166-usa-treasury-compliance/anchorsPassed :iso3166-usa-treasury-compliance/anchorsFailed :iso3166-usa-treasury-compliance/allPassed])
+    (:invariant "TreasuryAgencyProfile.parentCode must always be 'USA' and iso3166Code must always be 'USA-TREASURY' — this leaf is a single agency-level nod")
+    (:meaning "Structural constraint"))
+
+  (class :iso3166-usa-treasury-compliance/ComplianceWorkflow
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-treasury-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-treasury-compliance/entityId)
+    (:required [:iso3166-usa-treasury-compliance/entityId :iso3166-usa-treasury-compliance/workflowName :iso3166-usa-treasury-compliance/workflowType :iso3166-usa-treasury-compliance/estimatedDurationDays :iso3166-usa-treasury-compliance/isActive])
+    (:invariant "Any CitationVerification record older than 90 days must be re-run before its verifiedAnchors can be used as spec-basis for new ComplianceObl")
+    (:meaning "Temporal invariant"))
+
+  (class :iso3166-usa-treasury-compliance/AbsenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-treasury-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-treasury-compliance/entityId)
+    (:required [:iso3166-usa-treasury-compliance/entityId :iso3166-usa-treasury-compliance/cfrTitle :iso3166-usa-treasury-compliance/searchedTerm :iso3166-usa-treasury-compliance/verificationDate :iso3166-usa-treasury-compliance/confidenceLevel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A verified documentation of a regulatory gap — a checked absence confirming that a particular CFR section or requirement does NOT exist in the Treasury domain."))
+
+  (relation :iso3166-usa-treasury-compliance/anchorSupportsObligation
+    (:from :iso3166-usa-treasury-compliance/RegulatoryAnchor)
+    (:to :iso3166-usa-treasury-compliance/ComplianceObligations)
+    (:foreign-key :iso3166-usa-treasury-compliance/entityId))
+
+  (relation :iso3166-usa-treasury-compliance/obligationBelongsToWorkflow
+    (:from :iso3166-usa-treasury-compliance/ComplianceObligations)
+    (:to :iso3166-usa-treasury-compliance/ComplianceWorkflow)
+    (:foreign-key :iso3166-usa-treasury-compliance/entityId))
+
+  (relation :iso3166-usa-treasury-compliance/agencyGovernsObligation
+    (:from :iso3166-usa-treasury-compliance/TreasuryAgencyProfile)
+    (:to :iso3166-usa-treasury-compliance/ComplianceObligations)
+    (:foreign-key :iso3166-usa-treasury-compliance/entityId))
+
+  (relation :iso3166-usa-treasury-compliance/verificationCoversAnchor
+    (:from :iso3166-usa-treasury-compliance/CitationVerification)
+    (:to :iso3166-usa-treasury-compliance/RegulatoryAnchor)
+    (:foreign-key :iso3166-usa-treasury-compliance/entityId))
+
+  (relation :iso3166-usa-treasury-compliance/workflowReferencesAbsence
+    (:from :iso3166-usa-treasury-compliance/ComplianceWorkflow)
+    (:to :iso3166-usa-treasury-compliance/AbsenceRecord)
+    (:foreign-key :iso3166-usa-treasury-compliance/entityId))
+
+  (action :iso3166-usa-treasury-compliance/verify-citation-anchors
+    (:target :iso3166-usa-treasury-compliance/CitationVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a live re-fetch of all regulatory anchors against the eCFR API and create a new CitationVerification record with pass/fail results."))
+
+  (action :iso3166-usa-treasury-compliance/register-compliance-obligation
+    (:target :iso3166-usa-treasury-compliance/ComplianceObligations)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new compliance obligation linked to one or more regulatory anchors and assign it to a compliance workflow."))
+
+  (action :iso3166-usa-treasury-compliance/activate-compliance-workflow
+    (:target :iso3166-usa-treasury-compliance/ComplianceWorkflow)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set the isActive flag to true on a compliance workflow, making it available for operator navigation."))
+
+  (action :iso3166-usa-treasury-compliance/record-regulatory-absence
+    (:target :iso3166-usa-treasury-compliance/AbsenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Document a verified absence of a CFR section or requirement, including the searched term and confidence level."))
+
+  (action :iso3166-usa-treasury-compliance/update-agency-profile
+    (:target :iso3166-usa-treasury-compliance/TreasuryAgencyProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Refresh the Treasury agency profile metadata including official URL, contact details, and head role."))
+
+)
