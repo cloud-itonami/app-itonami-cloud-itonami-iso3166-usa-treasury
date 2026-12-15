@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166UsaTrea",
+  "ontologySha256": "47dc600cc0300747919737a91df1b648b5585536e0ea061175c6f3bfba8b1fac",
+  "ontologyMetadataSha256": "6e252545dabe7506b25afbe0c1b1f5c211bd973aa77943fd372ad08d8fd04c78",
+  "sdkTreeSha256": "f2f3d5865129a35e7fce27fc543b022fd704b7cf34881917e2237313eec7e445",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "90d9da07dbd79741277d73f54eafbd823ca492653a821412fb949353333ce7ba"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "32b61450483cfb9339ab4e6ad876f631364825710c268ccba4c57e13c1a68d39"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "cfe417162a5c84d844cb132c368d7572406b041cf9bd28f8e299ed3a653f1ebd"
+    },
+    {
+      "path": "sdk/ontology/actions/activateComplianceWorkflow.ts",
+      "sha256": "45b8abdb42fe8ff02298669013ad404557612d9407690344d65a1fb7614d260a"
+    },
+    {
+      "path": "sdk/ontology/actions/recordRegulatoryAbsence.ts",
+      "sha256": "f9648dfd63f14e76888cda82ebd81bfaf38c547152074ee1bd23dd0dc8423189"
+    },
+    {
+      "path": "sdk/ontology/actions/registerComplianceObligation.ts",
+      "sha256": "d7ff3b9e02094055a19bf44aae560ed127a57b089862cf9e70c973a5fb9d92d5"
+    },
+    {
+      "path": "sdk/ontology/actions/updateAgencyProfile.ts",
+      "sha256": "3a90fca133de59f0269871b6c261e3c1169aa673f85dfeb2610f369e767f0cf1"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCitationAnchors.ts",
+      "sha256": "110ba24d61c22f376ee9549b49a3b568a675ff8482983d0dc0534a2a4159907c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ae4e29a39dcfc71225d23bc73f2cc54c6efbb0c4a5c2eebf972d342dc40b4a52"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "778a0059ee289206a6d8e79336ec65df47ff92d45f4e526a55d68b104db210dc"
+    },
+    {
+      "path": "sdk/ontology/objects/AbsenceRecord.ts",
+      "sha256": "fe008cd66518be799f87a94a1dbe34638f1c1838dbf18bf3521264cb20ee1587"
+    },
+    {
+      "path": "sdk/ontology/objects/CitationVerification.ts",
+      "sha256": "cc42dbce2cc8043ad4716c696d34de656e92c0e74db78f72997b82cda04082ae"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceObligations.ts",
+      "sha256": "6fbbbbc21dadb32ccb728942cb2b6ac3e55c73bcf91262cc830806967f7a6ac3"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceWorkflow.ts",
+      "sha256": "0b0d9f513236c7f6966f3d61d65e617a83329c1df97b31f81a60b7f2c926e6ef"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAnchor.ts",
+      "sha256": "aec2810f1c631cd93a25714205ccf6eb89c91c0c39c9a83d7b2787cac0f49766"
+    },
+    {
+      "path": "sdk/ontology/objects/TreasuryAgencyProfile.ts",
+      "sha256": "ba29de61bbc515f9543403aefae7df729f15d9621d4ae5fb11a8ffbbf204c37b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
