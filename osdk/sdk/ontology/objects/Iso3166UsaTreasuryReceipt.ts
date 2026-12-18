@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceObligations } from './ComplianceObligations.js';
-import type { CitationVerification } from './CitationVerification.js';
+import type { Iso3166UsaTreasurySchemeEntry } from './Iso3166UsaTreasurySchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryAnchor {
+export namespace Iso3166UsaTreasuryReceipt {
   export type PropertyKeys =
-    | 'cfrTitle'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'quoteText'
-    | 'sectionLabel'
-    | 'snapshotDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supportedObligations: ComplianceObligations.ObjectSet;
-    readonly verifyingRun: $SingleLinkAccessor<CitationVerification>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UsaTreasurySchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CfrTitle'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cfrTitle: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace RegulatoryAnchor {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace RegulatoryAnchor {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuoteText'
+     *   display name: 'ReceiptId'
      */
-    readonly quoteText: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SectionLabel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sectionLabel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotDate'
+     *   display name: 'RootCid'
      */
-    readonly snapshotDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace RegulatoryAnchor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryAnchor, RegulatoryAnchor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaTreasuryReceipt, Iso3166UsaTreasuryReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAnchor.Props = keyof RegulatoryAnchor.Props,
-  > = $Osdk.Instance<RegulatoryAnchor, OPTIONS, K>;
+    K extends keyof Iso3166UsaTreasuryReceipt.Props = keyof Iso3166UsaTreasuryReceipt.Props,
+  > = $Osdk.Instance<Iso3166UsaTreasuryReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAnchor.Props = keyof RegulatoryAnchor.Props,
+    K extends keyof Iso3166UsaTreasuryReceipt.Props = keyof Iso3166UsaTreasuryReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryAnchor extends $ObjectTypeDefinition {
+export interface Iso3166UsaTreasuryReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryAnchor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166UsaTreasuryReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryAnchor.ObjectSet;
-    props: RegulatoryAnchor.Props;
-    linksType: RegulatoryAnchor.Links;
-    strictProps: RegulatoryAnchor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RegulatoryAnchor';
-    description: 'A verified CFR section heading or quote pinned to the eCFR 2026-08-18 snapshot, serving as the spec-basis for compliance navigation.';
-    displayName: 'Regulatory Anchor';
+    objectSet: Iso3166UsaTreasuryReceipt.ObjectSet;
+    props: Iso3166UsaTreasuryReceipt.Props;
+    linksType: Iso3166UsaTreasuryReceipt.Links;
+    strictProps: Iso3166UsaTreasuryReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166UsaTreasuryReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-USA-TREASURY.';
+    displayName: 'ISO3166-USA-TREASURY Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface RegulatoryAnchor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedObligations: $ObjectMetadata.Link<ComplianceObligations, true>;
-      verifyingRun: $ObjectMetadata.Link<CitationVerification, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UsaTreasurySchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CfrTitle'
+       *   display name: 'CanonicalTargetId'
        */
-      cfrTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface RegulatoryAnchor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface RegulatoryAnchor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuoteText'
+       *   display name: 'ReceiptId'
        */
-      quoteText: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectionLabel'
+       *   display name: 'RepositoryAnchorId'
        */
-      sectionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotDate'
+       *   display name: 'RootCid'
        */
-      snapshotDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface RegulatoryAnchor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryAnchor';
+    rid: 'ri.Iso3166UsaTreasuryReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryAnchor = {
+export const Iso3166UsaTreasuryReceipt = {
   type: 'object',
-  apiName: 'RegulatoryAnchor',
+  apiName: 'Iso3166UsaTreasuryReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryAnchor',
+    rid: 'ri.Iso3166UsaTreasuryReceipt',
   },
-} satisfies RegulatoryAnchor & { internalDoNotUseMetadata: { rid: string } } as RegulatoryAnchor;
+} satisfies Iso3166UsaTreasuryReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaTreasuryReceipt;
